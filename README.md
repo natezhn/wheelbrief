@@ -2,11 +2,40 @@
 
 **Which Python targets would lose a prebuilt wheel after this upgrade?** Compare exact package versions across Linux, Windows and macOS. Get a compact answer with optional links and filenames. Runs locally via MCP or CLI. No API key, telemetry or per-query network request.
 
+## Check Python wheel compatibility before a dependency upgrade
+
+[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.natezhn%2Fwheelbrief/versions/latest) · [Release and checksums](https://github.com/natezhn/wheelbrief/releases/tag/v0.1.0) · [Agent Skill](skills/wheelbrief/SKILL.md)
+
+Choose one client setup below. Both use [uv](https://docs.astral.sh/uv/) to launch the local MCP server. Initial setup downloads the published wheel and dependencies.
+
+**Codex**
+
+```sh
+codex mcp add wheelbrief -- uvx --from 'wheelbrief[mcp] @ https://github.com/natezhn/wheelbrief/releases/download/v0.1.0/wheelbrief-0.1.0-py3-none-any.whl' wheelbrief-mcp
+```
+
+**Claude Code**
+
+```sh
+claude mcp add --transport stdio wheelbrief -- uvx --from 'wheelbrief[mcp] @ https://github.com/natezhn/wheelbrief/releases/download/v0.1.0/wheelbrief-0.1.0-py3-none-any.whl' wheelbrief-mcp
+```
+
+**Optional Agent Skill**
+
+The [skill](skills/wheelbrief/SKILL.md) explains when to use `compare_wheels`, how to interpret the result and how to run a CLI example without configuring MCP. Review the instructions before installing.
+
+```sh
+npx skills add natezhn/wheelbrief --skill wheelbrief
+```
+
+The third-party [skills CLI](https://skills.sh/docs/faq) collects anonymous installation metrics by default. Set `DISABLE_TELEMETRY=1` to opt out. WheelBrief sends no usage data.
+
+
 ## Install for an agent
 
 Download [wheelbrief.mcpb](https://github.com/natezhn/wheelbrief/releases/download/v0.1.0/wheelbrief.mcpb) and open it in a client supporting MCPB 0.4 with the uv runtime. Initial setup needs network access for dependencies.
 
-For other stdio clients, use this configuration with [uv](https://docs.astral.sh/uv/) installed and Git available.
+For other stdio clients, use this configuration with [uv](https://docs.astral.sh/uv/) installed.
 
 ```json
 {
@@ -15,7 +44,7 @@ For other stdio clients, use this configuration with [uv](https://docs.astral.sh
       "command": "uvx",
       "args": [
         "--from",
-        "wheelbrief[mcp] @ git+https://github.com/natezhn/wheelbrief.git@v0.1.0",
+        "wheelbrief[mcp] @ https://github.com/natezhn/wheelbrief/releases/download/v0.1.0/wheelbrief-0.1.0-py3-none-any.whl",
         "wheelbrief-mcp"
       ]
     }
@@ -58,3 +87,8 @@ Use 1–20 exact numeric pins, one per package. Missing pins produce an incomple
 [PyPI Simple API](https://docs.pypi.org/api/index-api/) and [endoflife.date](https://endoflife.date/python) supply the underlying facts. See [notice and usage terms](NOTICE.txt). No inspected distribution is installed or bundled. Your MCP client or model provider may process the pins you send.
 
 [Request a missing package or report a mismatch](https://github.com/natezhn/wheelbrief/issues/new). Include only public package pins, target profile and expected result. Leave private lockfiles and credentials out.
+
+## Related local tools
+
+- [BatchBrief](https://github.com/natezhn/batchbrief) · Plan paginated searches under an API rate limit
+- [BucketBrief](https://github.com/natezhn/bucketbrief) · Compare Cloudflare R2 and Backblaze B2 storage costs
