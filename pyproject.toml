@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wheelbrief"
+version = "0.1.0"
+description = "Offline, source-linked Python wheel checks for pinned packages and target platforms"
+requires-python = ">=3.11"
+readme = "README.md"
+license-files = ["NOTICE*"]
+
+[project.optional-dependencies]
+mcp = ["mcp==1.30.0"]
+
+[project.scripts]
+wheelbrief = "wheelbrief.cli:main"
+wheelbrief-mcp = "wheelbrief.server:main"
+
+[project.urls]
+Repository = "https://github.com/natezhn/wheelbrief"
+Issues = "https://github.com/natezhn/wheelbrief/issues"
+
+[tool.setuptools]
+packages = ["wheelbrief"]
+[tool.setuptools.package-data]
+wheelbrief = ["data.json.gz"]

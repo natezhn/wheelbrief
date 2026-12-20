@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.natezhn/wheelbrief",
+  "title": "WheelBrief",
+  "description": "Compare Python wheel availability for pinned packages across Linux, macOS and Windows.",
+  "repository": {
+    "url": "https://github.com/natezhn/wheelbrief",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/natezhn/wheelbrief/releases/download/v0.1.0/wheelbrief.mcpb",
+      "fileSha256": "6b18758a34f33dc2d7c82a55043d03a5c99f1fa411aefcae543478f9b9dc47e6",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

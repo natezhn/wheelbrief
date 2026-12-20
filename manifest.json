@@ -1,0 +1,15 @@
+{
+  "manifest_version": "0.4",
+  "name": "wheelbrief",
+  "display_name": "WheelBrief",
+  "version": "0.1.0",
+  "description": "Compare Python wheel availability for pinned packages across Linux, macOS and Windows.",
+  "author": {"name": "natezhn"},
+  "homepage": "https://github.com/natezhn/wheelbrief",
+  "server": {"type": "uv", "entry_point": "start.py"},
+  "tools": [
+    {"name": "wheel_coverage", "description": "List package coverage, platforms and support dates."},
+    {"name": "check_wheels", "description": "Check exact pins and optionally show matching files."},
+    {"name": "compare_wheels", "description": "Find new and resolved wheel gaps across upgrades."}
+  ]
+}
